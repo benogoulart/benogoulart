@@ -186,8 +186,9 @@ def build_svg(user: dict, langs: list, activity: dict, repos_count: int) -> str:
     lines.append(line_bold(301, t, prompt_cmd("locate")))
     t += 0.10
     y = 324
+    max_pct = max((pct for _, pct in langs), default=100.0)
     for lang, pct in langs:
-        bar = make_bar(pct)
+        bar = make_bar(pct, max_pct)
         label = lang.upper()[:16].ljust(16)
         pct_str = f"{pct:.2f}%".rjust(6)
         lines.append(

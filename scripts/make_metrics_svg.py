@@ -187,6 +187,8 @@ def build_svg(user: dict, langs: list, activity: dict, repos_count: int) -> str:
     t += 0.10
     y = 324
     max_pct = max((pct for _, pct in langs), default=100.0)
+    # Hide languages too small to fill even one bar cell.
+    langs = [(lang, pct) for lang, pct in langs if round(pct / max_pct * BAR_TOTAL) >= 1]
     for lang, pct in langs:
         bar = make_bar(pct, max_pct)
         label = lang.upper()[:16].ljust(16)

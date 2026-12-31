@@ -102,16 +102,12 @@ def fetch_repos_count() -> int:
     return len([r for r in repos if not r.get("fork")])
 
 
-def make_bar(pct: float) -> str:
-    # Block glyphs share one advance width, so every bar ends at the same
-    # column. Spaces would collapse in SVG text and misalign the brackets.
-    filled = round(pct / 100 * BAR_TOTAL)
+def make_bar(pct: float, max_pct: float = 100.0) -> str:
+    # Scale relative to the top language so bars read fuller; the printed
+    # percentage stays the real share.
+    filled = round(pct / max_pct * BAR_TOTAL) if max_pct else 0
     empty = BAR_TOTAL - filled
-    return f"[{'█' * filled}{'░' * empty}]"
-
-
-def build_svg(user: dict, langs: list, activity: dict, repos_count: int) -> str:
-    created = user.get("created_at", "")[:10]
+    return f"[{'#' * filled}{' ' * empty}]"
     followers = user.get("followers", 0)
     name = user.get("name") or USERNAME
 

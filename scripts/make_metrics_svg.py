@@ -73,7 +73,8 @@ def fetch_languages() -> list[tuple[str, float]]:
             continue
     total = sum(lang_bytes.values()) or 1
     ranked = sorted(lang_bytes.items(), key=lambda x: -x[1])
-    return [(lang, round(b / total * 100, 2)) for lang, b in ranked]
+    # Drop languages that would display as 0.00%.
+    return [(lang, pct) for lang, b in ranked if (pct := round(b / total * 100, 2)) >= 0.01]
 
 
 def fetch_user_info() -> dict:
@@ -102,9 +103,11 @@ def fetch_repos_count() -> int:
 
 
 def make_bar(pct: float) -> str:
+    # Block glyphs share one advance width, so every bar ends at the same
+    # column. Spaces would collapse in SVG text and misalign the brackets.
     filled = round(pct / 100 * BAR_TOTAL)
     empty = BAR_TOTAL - filled
-    return f"[{'#' * filled}{' ' * empty}]"
+    return f"[{'█' * filled}{'░' * empty}]"
 
 
 def build_svg(user: dict, langs: list, activity: dict, repos_count: int) -> str:

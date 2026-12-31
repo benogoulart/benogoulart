@@ -108,6 +108,10 @@ def make_bar(pct: float, max_pct: float = 100.0) -> str:
     filled = round(pct / max_pct * BAR_TOTAL) if max_pct else 0
     empty = BAR_TOTAL - filled
     return f"[{'#' * filled}{' ' * empty}]"
+
+
+def build_svg(user: dict, langs: list, activity: dict, repos_count: int) -> str:
+    created = user.get("created_at", "")[:10]
     followers = user.get("followers", 0)
     name = user.get("name") or USERNAME
 

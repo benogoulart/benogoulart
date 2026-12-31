@@ -194,7 +194,7 @@ def build_svg(user: dict, langs: list, activity: dict, repos_count: int) -> str:
         lines.append(
             f'<g opacity="0" transform="translate(0,5)">\n'
             f'<text x="20" y="{y}" fill="{ORANGE}" font-size="14" font-weight="700">{label}</text>\n'
-            f'<text x="155" y="{y}" fill="{WHITE}" font-size="14">{bar}</text>\n'
+            f'<text x="155" y="{y}" fill="{WHITE}" font-size="14" xml:space="preserve">{bar}</text>\n'
             f'<text x="375" y="{y}" fill="{MUTED}" font-size="14">{pct_str}</text>\n'
             f'{anim(t)}\n'
             f'</g>'

@@ -23,7 +23,7 @@
 <table>
 <tr>
 <td>
-<img src="./metrics.svg" width="860" alt="GitHub metrics terminal" />
+<img src="./metrics.svg?v=3" width="860" alt="GitHub metrics terminal" />
 </td>
 </tr>
 </table>
